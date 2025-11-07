@@ -1,0 +1,20 @@
+RewriteEngine On
+
+# Redirect to API if accessing root
+RewriteRule ^$ api/ [L]
+
+# API routing
+RewriteRule ^api/(.*)$ api/index.php [L,QSA]
+
+# Security headers
+<Files "*.php">
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+</Files>
+
+# Prevent access to config files
+<Files "*.config.php">
+    Order allow,deny
+    Deny from all
+</Files>
