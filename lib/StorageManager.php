@@ -1,60 +1,106 @@
 <?php
-class StorageManager {
+/**
+ * =============================================================================
+ * RTL-Theme API – Storage Manager
+ * =============================================================================
+ *
+ * Handles persistent storage of author data (JSON) and HTML exports.
+ * Includes cache validation and HTML template generation.
+ *
+ * @package RTLThemeAPI
+ * @author  Farham Aghdasi
+ * @version 1.1
+ */
+class StorageManager
+{
     private $storageDir;
-    
-    public function __construct($storageDir = null) {
+
+    public function __construct(?string $storageDir = null)
+    {
         $this->storageDir = $storageDir ?: __DIR__ . '/../storage/';
         if (!is_dir($this->storageDir)) {
             mkdir($this->storageDir, 0755, true);
         }
     }
-    
-    public function saveAuthorData($authorUsername, $data) {
+
+    /**
+     * Save author data as JSON with metadata.
+     *
+     * @param string $authorUsername Author username
+     * @param array $data Author data
+     * @return string File path
+     */
+    public function saveAuthorData(string $authorUsername, array $data): string
+    {
         $filename = $this->storageDir . 'authors/' . $authorUsername . '.json';
         $dir = dirname($filename);
         if (!is_dir($dir)) {
             mkdir($dir, 0755, true);
         }
-        
+
         $data['last_updated'] = date('Y-m-d H:i:s');
         $data['author_username'] = $authorUsername;
-        
+
         file_put_contents($filename, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
         return $filename;
     }
-    
-    public function loadAuthorData($authorUsername) {
+
+    /**
+     * Load cached author data.
+     *
+     * @param string $authorUsername
+     * @return array|null Data or null if not exists
+     */
+    public function loadAuthorData(string $authorUsername): ?array
+    {
         $filename = $this->storageDir . 'authors/' . $authorUsername . '.json';
-        if (file_exists($filename)) {
-            return json_decode(file_get_contents($filename), true);
-        }
-        return null;
+        return file_exists($filename) ? json_decode(file_get_contents($filename), true) : null;
     }
-    
-    public function isAuthorDataUpdated($authorUsername, $maxAgeHours = 24) {
+
+    /**
+     * Check if cached author data is still fresh.
+     *
+     * @param string $authorUsername
+     * @param int $maxAgeHours Default: 24 hours
+     * @return bool
+     */
+    public function isAuthorDataUpdated(string $authorUsername, int $maxAgeHours = 24): bool
+    {
         $filename = $this->storageDir . 'authors/' . $authorUsername . '.json';
-        if (!file_exists($filename)) {
-            return false;
-        }
-        
+        if (!file_exists($filename)) return false;
+
         $fileTime = filemtime($filename);
-        $maxAge = $maxAgeHours * 3600; // به ثانیه
-        
+        $maxAge = $maxAgeHours * 3600;
         return (time() - $fileTime) < $maxAge;
     }
-    
-    public function saveHtmlOutput($filename, $htmlContent) {
+
+    /**
+     * Save generated HTML to file.
+     *
+     * @param string $filename Relative path
+     * @param string $htmlContent HTML string
+     * @return string Full file path
+     */
+    public function saveHtmlOutput(string $filename, string $htmlContent): string
+    {
         $fullPath = $this->storageDir . 'html/' . $filename;
         $dir = dirname($fullPath);
         if (!is_dir($dir)) {
             mkdir($dir, 0755, true);
         }
-        
+
         file_put_contents($fullPath, $htmlContent);
         return $fullPath;
     }
-    
-    public function generateAuthorHtml($authorData) {
+
+    /**
+     * Generate standalone HTML page for author profile.
+     *
+     * @param array $authorData Author data
+     * @return string Complete HTML
+     */
+    public function generateAuthorHtml(array $authorData): string
+    {
         $html = '<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -89,7 +135,7 @@ class StorageManager {
                 <p>زمان پاسخگویی: ' . htmlspecialchars($authorData['basic_info']['response_time'] ?? '') . '</p>
             </div>
         </div>
-        
+
         <div class="author-stats">
             <div class="stat-card">
                 <div class="stat-value">' . ($authorData['stats']['products_count'] ?? 0) . '</div>
@@ -108,11 +154,10 @@ class StorageManager {
                 <div class="stat-label">کیفیت پشتیبانی</div>
             </div>
         </div>
-        
+
         <h2>محصولات</h2>
         <div class="products-grid">';
-        
-        // اضافه کردن محصولات
+
         if (!empty($authorData['products'])) {
             foreach ($authorData['products'] as $product) {
                 $html .= '
@@ -124,17 +169,17 @@ class StorageManager {
             </div>';
             }
         }
-        
+
         $html .= '
         </div>
-        
+
         <div class="last-updated">
             آخرین بروزرسانی: ' . ($authorData['last_updated'] ?? '') . '
         </div>
     </div>
 </body>
 </html>';
-        
+
         return $html;
     }
 }

@@ -1,23 +1,35 @@
 RewriteEngine On
 
-# Redirect to API if accessing root
+# Redirect root to API directory
 RewriteRule ^$ api/ [L]
 
-# API routing
+# ---------------------------------------------------------------------
+# 1. Specific Rules – Homepage Endpoint (must come first)
+# ---------------------------------------------------------------------
+
+# /api/homepage → homepage.php (with or without trailing slash)
+RewriteRule ^api/homepage/?$ api/homepage.php [L,QSA]
+
+# /api/homepage?page=2&details=true → homepage.php?page=2&details=true
+RewriteCond %{REQUEST_URI} ^/api/homepage
+RewriteRule ^api/homepage(/.*)?$ api/homepage.php [L,QSA]
+
+# ---------------------------------------------------------------------
+# 2. General Rule – All other /api/* requests
+# ---------------------------------------------------------------------
+# Everything else under /api/ → index.php (author details)
 RewriteRule ^api/(.*)$ api/index.php [L,QSA]
 
-# Homepage API
-RewriteRule ^api/homepage/?$ api/homepage.php [L,QSA]
-RewriteRule ^api/homepage/([^/]+)/?$ api/homepage.php?page=$1 [L,QSA]
-
-# Security headers
+# ---------------------------------------------------------------------
+# 3. Security Headers
+# ---------------------------------------------------------------------
 <Files "*.php">
     Header always set X-Content-Type-Options nosniff
     Header always set X-Frame-Options DENY
     Header always set X-XSS-Protection "1; mode=block"
 </Files>
 
-# Prevent access to config files
+# Deny direct access to config files
 <Files "*.config.php">
     Order allow,deny
     Deny from all
