@@ -6,6 +6,10 @@ RewriteRule ^$ api/ [L]
 # API routing
 RewriteRule ^api/(.*)$ api/index.php [L,QSA]
 
+# Homepage API
+RewriteRule ^api/homepage/?$ api/homepage.php [L,QSA]
+RewriteRule ^api/homepage/([^/]+)/?$ api/homepage.php?page=$1 [L,QSA]
+
 # Security headers
 <Files "*.php">
     Header always set X-Content-Type-Options nosniff
