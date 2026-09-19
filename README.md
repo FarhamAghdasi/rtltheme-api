@@ -8,7 +8,7 @@ A lightweight PHP-based API for scraping product and author data from [RTL-Theme
 
 ---
 
-## 📖 Table of Contents
+##  Table of Contents
 
 - [Features](#features)
 - [Architecture](#architecture)
@@ -27,7 +27,7 @@ A lightweight PHP-based API for scraping product and author data from [RTL-Theme
 
 ---
 
-## ✨ Features
+##  Features
 
 ### Core Capabilities
 - **Unified API Endpoint** - Single endpoint for both products and authors
@@ -47,30 +47,30 @@ A lightweight PHP-based API for scraping product and author data from [RTL-Theme
 
 ---
 
-## 🏗 Architecture
+##  Architecture
 
 ### Project Structure
 ```
 rtltheme-api/
-├── 📁 api/
-│   └── 🎯 index.php              # Unified API endpoint
-├── 📁 config/
-│   └── ⚙️ config.php             # Configuration and security settings
-├── 📁 lib/                       # Core libraries
-│   ├── 🔐 Auth.php
-│   ├── 📊 HomepageParser.php
-│   ├── 💰 IncomeCalculator.php
-│   ├── 📦 ProductParser.php
-│   ├── 🌐 Scraper.php
-│   ├── 👤 SellerParser.php
-│   └── 💾 StorageManager.php
-├── 📁 storage/                   # Data storage
-│   ├── 📁 authors/              # Cached author JSON files
-│   └── 📁 html/                 # Generated HTML profiles
-├── 📁 output/                   # Log files
-│   └── 📄 log.txt
-├── 🔒 .htaccess                 # URL routing and security
-└── 📚 README.md
+├──  api/
+│   └──  index.php              # Unified API endpoint
+├──  config/
+│   └──  config.php             # Configuration and security settings
+├──  lib/                       # Core libraries
+│   ├──  Auth.php
+│   ├──  HomepageParser.php
+│   ├──  IncomeCalculator.php
+│   ├──  ProductParser.php
+│   ├──  Scraper.php
+│   ├──  SellerParser.php
+│   └──  StorageManager.php
+├──  storage/                   # Data storage
+│   ├──  authors/              # Cached author JSON files
+│   └──  html/                 # Generated HTML profiles
+├──  output/                   # Log files
+│   └──  log.txt
+├──  .htaccess                 # URL routing and security
+└──  README.md
 ```
 
 ### Data Flow
@@ -82,7 +82,7 @@ Client Request → Authentication → Request Detection → Data Processing → 
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 - PHP 7.4 or higher
@@ -120,7 +120,7 @@ Client Request → Authentication → Request Detection → Data Processing → 
 
 ---
 
-## 📚 API Documentation
+##  API Documentation
 
 ### Unified Endpoint
 ```
@@ -254,7 +254,7 @@ curl "https://api.example.com/rtltheme/api/?author=farhamaghdasi&fields=basic,st
 
 ---
 
-## 🔐 Authentication
+##  Authentication
 
 ### Token Configuration
 ```php
@@ -291,7 +291,7 @@ $response = file_get_contents('https://api.example.com/rtltheme/api/?author=user
 
 ---
 
-## 💾 Caching System
+##  Caching System
 
 ### Cache Configuration
 ```php
@@ -322,7 +322,7 @@ curl "https://api.example.com/rtltheme/api/?author=username&cache=true&token=you
 
 ---
 
-## 📄 HTML Export
+##  HTML Export
 
 ### Enable HTML Generation
 ```bash
@@ -344,7 +344,7 @@ https://api.example.com/rtltheme/storage/html/authors/username.html
 
 ---
 
-## ⚠️ Error Handling
+##  Error Handling
 
 ### Common HTTP Status Codes
 
@@ -380,7 +380,7 @@ Sample log entry:
 
 ---
 
-## ⚙️ Configuration
+##  Configuration
 
 ### Main Configuration File
 `config/config.php`
@@ -418,7 +418,7 @@ For different environments, create separate config files:
 
 ---
 
-## 🛠 Development
+##  Development
 
 ### Local Development Setup
 
@@ -466,7 +466,7 @@ For different environments, create separate config files:
 
 ---
 
-## 🚀 Deployment
+##  Deployment
 
 ### Production Checklist
 
@@ -528,7 +528,7 @@ server {
 
 ---
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### Common Issues
 
@@ -565,7 +565,7 @@ define('DEBUG_MODE', true);
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 We welcome contributions! Please follow these guidelines:
 
@@ -591,7 +591,7 @@ When reporting bugs, include:
 
 ---
 
-## 📄 License
+##  License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
@@ -601,7 +601,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-## 📞 Support
+##  Support
 
 ### Community
 - [GitHub Issues](https://github.com/farhamaghdasi/rtltheme-api/issues)
