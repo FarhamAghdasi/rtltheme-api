@@ -72,7 +72,7 @@ class SellerParser
         preg_match('/تعداد فروش:  <span>(\d+)</', $content, $matches);
         $stats['sales_count'] = (int)($matches[1] ?? 0);
 
-        preg_match('/<div class="hero-seller__content-follow__wrapper-count"><span>([^<]*)</span> دنبال کننده</div>/', $content, $matches);
+        preg_match('~<div class="hero-seller__content-follow__wrapper-count"><span>([^<]*)</span> دنبال کننده</div>~', $content, $matches);
         $stats['followers_count'] = trim($matches[1] ?? '0 نفر');
 
         return $stats;
@@ -80,7 +80,7 @@ class SellerParser
 
     private function parseDescription(string $content): string
     {
-        preg_match('/<div class="about-seller">([^<]*)</div>/', $content, $matches);
+        preg_match('~<div class="about-seller">([^<]*)</div>~', $content, $matches);
         return trim($matches[1] ?? '');
     }
 
